@@ -1,0 +1,873 @@
+﻿<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>气体安全监测系统 · 控制中心</title>
+<style>
+/* ============ Material Design 3 色彩系统（深色主题） ============ */
+:root {
+  --md-bg:            #0a0e14;
+  --md-surface:       #131a22;
+  --md-surface-var:   #1c2530;
+  --md-surface-elev:  #243040;
+  --md-primary:       #4fc3f7;
+  --md-primary-cont:  #00354f;
+  --md-secondary:     #81d4fa;
+  --md-tertiary:      #b39ddb;
+  --md-error:         #ef5350;
+  --md-error-cont:    #410e0b;
+  --md-success:       #66bb6a;
+  --md-warn:          #ffa726;
+  --md-on-bg:         #e4e9f0;
+  --md-on-surf:       #e4e9f0;
+  --md-on-surf-var:   #aab4c0;
+  --md-outline:       #3a4654;
+  --md-outline-var:   #2a3340;
+
+  --radius-sm: 12px;
+  --radius-md: 16px;
+  --radius-lg: 24px;
+  --radius-xl: 32px;
+
+  --shadow-1: 0 1px 2px rgba(0,0,0,.3), 0 1px 3px 1px rgba(0,0,0,.15);
+  --shadow-2: 0 1px 2px rgba(0,0,0,.3), 0 2px 6px 2px rgba(0,0,0,.15);
+  --shadow-3: 0 1px 3px rgba(0,0,0,.3), 0 4px 8px 3px rgba(0,0,0,.15);
+}
+
+* { margin:0; padding:0; box-sizing:border-box; }
+html, body { height:100%; }
+body {
+  font-family: 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', system-ui, sans-serif;
+  background:
+    radial-gradient(1200px 600px at 10% -10%, rgba(79,195,247,.06), transparent 60%),
+    radial-gradient(1000px 500px at 110% 10%, rgba(179,157,219,.05), transparent 60%),
+    var(--md-bg);
+  color: var(--md-on-bg);
+  overflow-x: hidden;
+}
+
+/* ============ 顶部应用栏 ============ */
+.app-bar {
+  position: sticky; top:0; z-index: 50;
+  display:flex; align-items:center; gap:16px;
+  padding: 14px 32px;
+  background: rgba(10,14,20,.85);
+  backdrop-filter: blur(16px);
+  border-bottom: 1px solid var(--md-outline-var);
+}
+.app-bar .logo {
+  width:40px; height:40px; border-radius:12px;
+  background: linear-gradient(135deg, var(--md-primary), var(--md-tertiary));
+  display:flex; align-items:center; justify-content:center;
+  font-size:22px; box-shadow: var(--shadow-2);
+}
+.app-bar .title { font-size:20px; font-weight:600; letter-spacing:.3px; }
+.app-bar .subtitle { font-size:12px; color:var(--md-on-surf-var); margin-top:2px; }
+.app-bar .spacer { flex:1; }
+
+.conn-pill {
+  display:flex; align-items:center; gap:8px;
+  padding: 8px 16px; border-radius: 999px;
+  background: var(--md-surface-var);
+  border: 1px solid var(--md-outline);
+  font-size: 13px; cursor:pointer;
+  transition: all .2s;
+}
+.conn-pill:hover { border-color: var(--md-primary); }
+.conn-dot {
+  width:10px; height:10px; border-radius:50%;
+  background: var(--md-error);
+  box-shadow: 0 0 0 0 rgba(239,83,80,.5);
+}
+.conn-pill.connected .conn-dot {
+  background: var(--md-success);
+  animation: pulse 2s infinite;
+}
+@keyframes pulse {
+  0%   { box-shadow: 0 0 0 0 rgba(102,187,106,.5); }
+  70%  { box-shadow: 0 0 0 10px rgba(102,187,106,0); }
+  100% { box-shadow: 0 0 0 0 rgba(102,187,106,0); }
+}
+
+/* ============ 主容器 ============ */
+.container {
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 28px 32px 60px;
+}
+
+/* ============ 系统状态横幅 ============ */
+.status-banner {
+  display:flex; align-items:center; gap:16px;
+  padding: 18px 24px;
+  background: linear-gradient(135deg, var(--md-surface-var), var(--md-surface));
+  border: 1px solid var(--md-outline);
+  border-radius: var(--radius-lg);
+  margin-bottom: 24px;
+  box-shadow: var(--shadow-1);
+}
+.status-banner.alarm {
+  background: linear-gradient(135deg, rgba(239,83,80,.15), var(--md-surface));
+  border-color: var(--md-error);
+  animation: alarmPulse 1.5s infinite;
+}
+@keyframes alarmPulse {
+  0%,100% { box-shadow: 0 0 0 0 rgba(239,83,80,.3); }
+  50%     { box-shadow: 0 0 0 6px rgba(239,83,80,0); }
+}
+.status-icon {
+  width:52px; height:52px; border-radius:16px;
+  display:flex; align-items:center; justify-content:center;
+  font-size:28px; background: var(--md-surface-elev);
+}
+.status-banner.alarm .status-icon { background: var(--md-error-cont); }
+.status-text .big { font-size:18px; font-weight:600; }
+.status-text .small { font-size:13px; color:var(--md-on-surf-var); margin-top:3px; }
+.status-banner .spacer { flex:1; }
+.badge {
+  padding: 5px 14px; border-radius:999px;
+  font-size:12px; font-weight:600; letter-spacing:.5px;
+}
+.badge.ok   { background: rgba(102,187,106,.15); color:var(--md-success); }
+.badge.warn { background: rgba(255,167,38,.15); color:var(--md-warn); }
+.badge.err  { background: rgba(239,83,80,.15); color:var(--md-error); }
+
+/* ============ 卡片网格 ============ */
+.grid {
+  display:grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+  margin-bottom: 24px;
+}
+/* 顶部传感器卡片：只有 O₂ / CO₂ 两张 */
+.grid-2 { grid-template-columns: repeat(2, 1fr); }
+.card {
+  background: var(--md-surface);
+  border: 1px solid var(--md-outline-var);
+  border-radius: var(--radius-lg);
+  padding: 24px;
+  box-shadow: var(--shadow-1);
+  transition: transform .2s, box-shadow .2s;
+  position: relative;
+  overflow: hidden;
+}
+.card:hover { transform: translateY(-2px); box-shadow: var(--shadow-3); }
+.card::before {
+  content:''; position:absolute; top:0; left:0; right:0; height:3px;
+  background: var(--md-outline);
+}
+.card.o2::before   { background: linear-gradient(90deg, var(--md-primary), #29b6f6); }
+.card.co2::before  { background: linear-gradient(90deg, var(--md-tertiary), #9575cd); }
+
+.card-head {
+  display:flex; align-items:center; justify-content:space-between;
+  margin-bottom: 16px;
+}
+.card-title { display:flex; align-items:center; gap:10px; font-size:14px; color:var(--md-on-surf-var); font-weight:500; }
+.card-title .icon {
+  width:32px; height:32px; border-radius:10px;
+  display:flex; align-items:center; justify-content:center;
+  font-size:18px; background: var(--md-surface-elev);
+}
+.card.o2   .card-title .icon { background: rgba(79,195,247,.12); }
+.card.co2  .card-title .icon { background: rgba(179,157,219,.12); }
+
+.card-value {
+  display:flex; align-items:baseline; gap:6px;
+  margin: 8px 0 16px;
+}
+.card-value .num {
+  font-size: 48px; font-weight:700; letter-spacing:-1px;
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+}
+.card-value .unit { font-size:16px; color:var(--md-on-surf-var); font-weight:500; }
+.card-value .num.danger { color: var(--md-error); }
+.card-value .num.warn   { color: var(--md-warn); }
+
+/* 进度条 */
+.bar-wrap { margin-top: 8px; }
+.bar-track {
+  height: 8px; border-radius: 999px;
+  background: var(--md-surface-elev);
+  overflow: hidden; position: relative;
+}
+.bar-fill {
+  height:100%; border-radius:999px;
+  transition: width .5s cubic-bezier(.2,.8,.2,1);
+}
+.card.o2 .bar-fill   { background: linear-gradient(90deg, var(--md-primary), #29b6f6); }
+.card.co2 .bar-fill  { background: linear-gradient(90deg, var(--md-tertiary), #9575cd); }
+.bar-fill.danger { background: linear-gradient(90deg, var(--md-error), #e53935) !important; }
+
+.bar-meta {
+  display:flex; justify-content:space-between;
+  font-size:11px; color:var(--md-on-surf-var);
+  margin-top: 6px;
+}
+
+/* 传感器在线状态 */
+.sensor-status {
+  display:flex; align-items:center; gap:6px;
+  font-size:12px; padding: 4px 10px; border-radius:999px;
+  background: var(--md-surface-elev);
+}
+.sensor-status.online  { color: var(--md-success); }
+.sensor-status.offline { color: var(--md-error); }
+
+/* ============ 底部状态行 ============ */
+.bottom-row {
+  display:grid;
+  grid-template-columns: 1.2fr 1fr 1fr 1fr;
+  gap: 20px;
+}
+
+/* 电池卡片 */
+.battery-card .batt-visual {
+  display:flex; align-items:center; gap:10px; margin: 10px 0;
+}
+.batt-body {
+  flex:1; height:36px; border-radius:10px;
+  background: var(--md-surface-elev);
+  border: 1px solid var(--md-outline);
+  position:relative; overflow:hidden;
+}
+.batt-fill {
+  height:100%; border-radius:9px;
+  transition: width .6s cubic-bezier(.2,.8,.2,1);
+  background: linear-gradient(90deg, var(--md-success), #43a047);
+}
+.batt-fill.low  { background: linear-gradient(90deg, var(--md-warn), #fb8c00); }
+.batt-fill.crit { background: linear-gradient(90deg, var(--md-error), #e53935); animation: blink 1s infinite; }
+@keyframes blink { 50% { opacity:.5; } }
+.batt-tip {
+  width:5px; height:20px; border-radius:0 4px 4px 0;
+  background: var(--md-outline);
+}
+.batt-pct { font-size: 28px; font-weight:700; font-variant-numeric: tabular-nums; }
+.batt-meta { display:flex; gap:16px; font-size:12px; color:var(--md-on-surf-var); margin-top:8px; }
+.batt-meta .chg { color: var(--md-success); }
+
+/* 状态项 */
+.status-item {
+  display:flex; flex-direction:column; gap:10px;
+}
+.status-item .label { font-size:13px; color:var(--md-on-surf-var); }
+.status-item .val {
+  display:flex; align-items:center; gap:10px;
+  font-size:22px; font-weight:600;
+}
+.status-item .val .ico {
+  width:40px; height:40px; border-radius:12px;
+  display:flex; align-items:center; justify-content:center;
+  font-size:20px; background: var(--md-surface-elev);
+}
+.status-item.fan-on  .val .ico { background: rgba(79,195,247,.15); }
+.status-item.fan-off .val .ico { background: rgba(160,170,180,.1); }
+.status-item.alarm-on  .val .ico { background: rgba(239,83,80,.15); }
+.status-item.alarm-off .val .ico { background: rgba(102,187,106,.12); }
+
+.fan-anim { animation: spin 1.5s linear infinite; display:inline-block; }
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* ============ 连接面板（模态） ============ */
+.modal-mask {
+  position:fixed; inset:0; z-index:100;
+  background: rgba(0,0,0,.6); backdrop-filter: blur(4px);
+  display:none; align-items:center; justify-content:center;
+}
+.modal-mask.show { display:flex; }
+.modal {
+  background: var(--md-surface);
+  border: 1px solid var(--md-outline);
+  border-radius: var(--radius-xl);
+  padding: 32px;
+  width: 440px; max-width: 90vw;
+  box-shadow: var(--shadow-3);
+}
+.modal h2 { font-size:22px; margin-bottom: 6px; }
+.modal p.desc { font-size:13px; color:var(--md-on-surf-var); margin-bottom:24px; line-height:1.6; }
+
+.btn {
+  display:inline-flex; align-items:center; justify-content:center; gap:8px;
+  padding: 12px 24px; border-radius: 999px;
+  font-size:14px; font-weight:600; cursor:pointer;
+  border:none; transition: all .2s;
+  font-family: inherit;
+}
+.btn-primary { background: var(--md-primary); color: #001a2e; }
+.btn-primary:hover { background: #81d4fa; transform: translateY(-1px); }
+.btn-primary:disabled { opacity:.5; cursor:not-allowed; transform:none; }
+.btn-tonal { background: var(--md-surface-elev); color: var(--md-on-bg); }
+.btn-tonal:hover { background: var(--md-outline); }
+.btn-block { width:100%; margin-top: 8px; }
+.modal-actions { display:flex; gap:10px; margin-top: 20px; }
+
+.log-box {
+  margin-top: 16px; padding: 12px;
+  background: var(--md-bg); border-radius: var(--radius-sm);
+  border: 1px solid var(--md-outline-var);
+  font-family: 'Consolas', monospace; font-size:12px;
+  max-height: 140px; overflow-y:auto; color: var(--md-on-surf-var);
+}
+.log-box .line { padding: 2px 0; }
+.log-box .line.ok  { color: var(--md-success); }
+.log-box .line.err { color: var(--md-error); }
+.log-box .line.tx  { color: var(--md-primary); }
+
+/* ============ 趋势图 ============ */
+.chart-card { grid-column: span 3; }
+.chart-head { display:flex; align-items:center; justify-content:space-between; margin-bottom: 16px; }
+.chart-tabs { display:flex; gap:6px; }
+.chart-tab {
+  padding: 6px 14px; border-radius:999px; font-size:12px;
+  background: var(--md-surface-elev); color:var(--md-on-surf-var);
+  cursor:pointer; border:1px solid transparent;
+}
+.chart-tab.active { background: var(--md-primary-cont); color:var(--md-primary); border-color:var(--md-primary); }
+canvas#trend { width:100%; height: 180px; display:block; }
+
+/* ============ 响应式 ============ */
+@media (max-width: 1100px) {
+  .grid { grid-template-columns: repeat(2, 1fr); }
+  .chart-card { grid-column: span 2; }
+  .bottom-row { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 700px) {
+  .grid { grid-template-columns: 1fr; }
+  .chart-card { grid-column: span 1; }
+  .bottom-row { grid-template-columns: 1fr; }
+  .container { padding: 16px; }
+  .app-bar { padding: 12px 16px; }
+}
+</style>
+</head>
+<body>
+
+<!-- ============ 顶部应用栏 ============ -->
+<header class="app-bar">
+  <div class="logo">🌬️</div>
+  <div>
+    <div class="title">气体安全监测与联动控制系统</div>
+    <div class="subtitle">Gas Monitor Control Center · v1.0</div>
+  </div>
+  <div class="spacer"></div>
+  <div class="conn-pill" id="connPill" onclick="openConn()">
+    <div class="conn-dot"></div>
+    <span id="connText">未连接</span>
+  </div>
+</header>
+
+<div class="container">
+
+  <!-- ============ 系统状态横幅 ============ -->
+  <div class="status-banner" id="statusBanner">
+    <div class="status-icon" id="statusIcon">✅</div>
+    <div class="status-text">
+      <div class="big" id="statusBig">系统运行正常</div>
+      <div class="small" id="statusSmall">所有传感器在线，参数处于安全范围</div>
+    </div>
+    <div class="spacer"></div>
+    <span class="badge ok" id="modeBadge">间歇模式</span>
+  </div>
+
+  <!-- ============ 传感器卡片 ============ -->
+  <div class="grid grid-2">
+    <!-- O2 -->
+    <div class="card o2">
+      <div class="card-head">
+        <div class="card-title"><span class="icon">💨</span>氧气浓度 O₂</div>
+        <div class="sensor-status online" id="o2Status">● 在线</div>
+      </div>
+      <div class="card-value">
+        <span class="num" id="o2Val">--</span>
+        <span class="unit">%VOL</span>
+      </div>
+      <div class="bar-wrap">
+        <div class="bar-track"><div class="bar-fill" id="o2Bar" style="width:0%"></div></div>
+        <div class="bar-meta"><span>0</span><span>安全区 19.5~23.0</span><span>25</span></div>
+      </div>
+    </div>
+
+    <!-- CO2 -->
+    <div class="card co2">
+      <div class="card-head">
+        <div class="card-title"><span class="icon">☁️</span>二氧化碳 CO₂</div>
+        <div class="sensor-status online" id="co2Status">● 在线</div>
+      </div>
+      <div class="card-value">
+        <span class="num" id="co2Val">--</span>
+        <span class="unit">mg/m³</span>
+      </div>
+      <div class="bar-wrap">
+        <div class="bar-track"><div class="bar-fill" id="co2Bar" style="width:0%"></div></div>
+        <div class="bar-meta"><span>0</span><span>阈值 1000</span><span>10000</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ 趋势图 ============ -->
+  <div class="card chart-card" style="padding:24px;">
+    <div class="chart-head">
+      <div>
+        <div style="font-size:16px;font-weight:600;">实时趋势</div>
+        <div style="font-size:12px;color:var(--md-on-surf-var);margin-top:3px;">最近 60 秒数据</div>
+      </div>
+      <div class="chart-tabs">
+        <div class="chart-tab active" data-s="o2">O₂</div>
+        <div class="chart-tab" data-s="co2">CO₂</div>
+      </div>
+    </div>
+    <canvas id="trend" height="180"></canvas>
+  </div>
+
+  <!-- ============ 底部状态行 ============ -->
+  <div class="grid" style="margin-top:0;">
+    <!-- 电池 -->
+    <div class="card battery-card">
+      <div class="card-head">
+        <div class="card-title"><span class="icon">🔋</span>电池电量</div>
+        <div class="sensor-status" id="chgStatus" style="color:var(--md-on-surf-var);">● 未充电</div>
+      </div>
+      <div class="batt-visual">
+        <div class="batt-body"><div class="batt-fill" id="battFill" style="width:0%"></div></div>
+        <div class="batt-tip"></div>
+        <div class="batt-pct" id="battPct">--%</div>
+      </div>
+      <div class="batt-meta">
+        <span>电压: <b id="battV">--</b> V</span>
+        <span class="chg" id="chgText">放电中</span>
+      </div>
+    </div>
+
+    <!-- 风扇/继电器 -->
+    <div class="card">
+      <div class="card-head">
+        <div class="card-title"><span class="icon">🌀</span>涡轮风扇</div>
+      </div>
+      <div class="status-item fan-off" id="fanItem" style="margin-top:8px;">
+        <div class="val">
+          <span class="ico" id="fanIcon">⏻</span>
+          <span id="fanText">已关闭</span>
+        </div>
+        <div class="label" id="fanDesc">CO₂超标时自动启动排风</div>
+      </div>
+    </div>
+
+    <!-- 报警状态 -->
+    <div class="card">
+      <div class="card-head">
+        <div class="card-title"><span class="icon">🚨</span>报警状态</div>
+      </div>
+      <div class="status-item alarm-off" id="alarmItem" style="margin-top:8px;">
+        <div class="val">
+          <span class="ico" id="alarmIcon">✓</span>
+          <span id="alarmText">正常</span>
+        </div>
+        <div class="label" id="alarmDesc">无报警</div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<!-- ============ 连接面板 ============ -->
+<div class="modal-mask" id="connModal">
+  <div class="modal">
+    <h2>🔗 连接设备</h2>
+    <p class="desc">
+      <b>方式一 WiFi 直连（推荐）</b>：连接设备热点 <b>GasMonitor-xxxx</b>（密码 12345678），
+      浏览器打开 <b>http://192.168.4.1</b>，本页由设备自带，自动连接，支持手机。<br />
+      <b>方式二 USB 串口</b>：USB 线连接后，通过 Web Serial API 直连串口（Chrome/Edge）。
+    </p>
+    <button class="btn btn-primary btn-block" id="btnConnect" onclick="connectSerial()">
+      选择串口并连接
+    </button>
+    <button class="btn btn-tonal btn-block" onclick="startDemo()">▶ 启动演示模式（模拟数据）</button>
+    <div class="log-box" id="logBox"></div>
+    <div class="modal-actions">
+      <button class="btn btn-tonal" onclick="closeConn()" style="flex:1;">关闭</button>
+      <button class="btn btn-primary" id="btnDisconnect" onclick="disconnectSerial()" style="flex:1;display:none;">断开连接</button>
+    </div>
+  </div>
+</div>
+
+<script>
+/* ============================================================
+ *  气体安全监测系统 - Web 仪表盘
+ *  通讯方式: Web Serial API (STM32 USB CDC @ 115200)
+ *  数据帧格式: JSON 行
+ *  {"t":..,"o2":..,"co2":..,"batt":..,"chg":..,"alm":..,"fan":..,"o2ok":..,"co2ok":..}
+ * ============================================================ */
+
+const state = {
+  o2: null, co2: null,
+  batt: null, battV: null, chg: false,
+  alm: 0, fan: false,
+  o2ok: false, co2ok: false,
+  mode: 0,
+  history: { o2: [], co2: [], t: [] }
+};
+
+const TH = {
+  o2:  { min: 19.5, max: 23.0, rangeMax: 25 },
+  co2: { max: 1000, rangeMax: 10000 }
+};
+
+let serialPort = null, serialReader = null, serialClosed = true;
+let demoTimer = null;
+let trendSeries = 'o2';
+
+/* ---------- 日志 ---------- */
+function log(msg, type='') {
+  const box = document.getElementById('logBox');
+  const line = document.createElement('div');
+  line.className = 'line ' + type;
+  line.textContent = '[' + new Date().toLocaleTimeString() + '] ' + msg;
+  box.appendChild(line);
+  box.scrollTop = box.scrollHeight;
+  while (box.children.length > 50) box.removeChild(box.firstChild);
+}
+
+/* ---------- 连接面板 ---------- */
+function openConn() { document.getElementById('connModal').classList.add('show'); }
+function closeConn() { document.getElementById('connModal').classList.remove('show'); }
+
+/* ---------- Web Serial 连接 ---------- */
+async function connectSerial() {
+  if (!('serial' in navigator)) {
+    log('当前浏览器不支持 Web Serial API，请使用 Chrome/Edge', 'err');
+    return;
+  }
+  try {
+    serialPort = await navigator.serial.requestPort();
+    await serialPort.open({ baudRate: 115200, dataBits: 8, stopBits: 1, parity: 'none' });
+    serialClosed = false;
+    log('串口已打开', 'ok');
+    document.getElementById('btnConnect').style.display = 'none';
+    document.getElementById('btnDisconnect').style.display = 'block';
+    setConnected(true);
+    readLoop();
+  } catch (e) {
+    log('连接失败: ' + e.message, 'err');
+  }
+}
+
+async function readLoop() {
+  const decoder = new TextDecoderStream();
+  const stream = serialPort.readable.pipeThrough(decoder);
+  serialReader = stream.getReader();
+  let buf = '';
+  try {
+    while (true) {
+      const { value, done } = await serialReader.read();
+      if (done) break;
+      buf += value;
+      const lines = buf.split(/\r?\n/);
+      buf = lines.pop();
+      for (const line of lines) {
+        const s = line.trim();
+        if (!s) continue;
+        if (s.startsWith('{') && s.endsWith('}')) {
+          try { handleTelemetry(JSON.parse(s)); } catch(e){}
+        } else {
+          log(s, 'tx');
+        }
+      }
+    }
+  } catch (e) {
+    if (!serialClosed) log('读取中断: ' + e.message, 'err');
+  } finally {
+    serialReader.releaseLock();
+  }
+}
+
+async function disconnectSerial() {
+  serialClosed = true;
+  if (serialReader) { try { await serialReader.cancel(); } catch(e){} }
+  if (serialPort) { try { await serialPort.close(); } catch(e){} }
+  serialPort = null;
+  setConnected(false);
+  log('已断开', 'tx');
+  document.getElementById('btnConnect').style.display = 'block';
+  document.getElementById('btnDisconnect').style.display = 'none';
+}
+
+function setConnected(on) {
+  const pill = document.getElementById('connPill');
+  pill.classList.toggle('connected', on);
+  document.getElementById('connText').textContent = on ? '已连接' : '未连接';
+}
+
+/* ---------- 处理遥测 ---------- */
+/* 遥测值归一化: 兼容数字与字符串(串口通道离线时发字符串"-1");
+ * 负数=固件离线哨兵、NaN/无效 → null(界面显示"--")，
+ * 否则 toFixed() 会在字符串上抛异常导致整页渲染中断、读数永不更新 */
+function telNum(v) {
+  if (v == null) return null;
+  const n = (typeof v === 'number') ? v : parseFloat(v);
+  return (isFinite(n) && n >= 0) ? n : null;
+}
+
+function handleTelemetry(d) {
+  /* ok 标志为 0 时该读数按离线显示 "--"，不保留旧值 */
+  state.o2  = (d.o2ok  === undefined || d.o2ok)  ? telNum(d.o2)  : null;
+  state.co2 = (d.co2ok === undefined || d.co2ok) ? telNum(d.co2) : null;
+  const bv = telNum(d.batt);  if (bv != null) state.batt = bv;
+  const vv = telNum(d.battv); if (vv != null) state.battV = vv;
+  state.chg = d.chg != null ? !!d.chg : state.chg;
+  state.alm = d.alm != null ? d.alm : state.alm;
+  state.fan = d.fan != null ? !!d.fan : state.fan;
+  state.o2ok  = d.o2ok  != null ? !!d.o2ok  : state.o2ok;
+  state.co2ok = d.co2ok != null ? !!d.co2ok : state.co2ok;
+  if (d.mode != null) state.mode = d.mode;
+
+  const now = Date.now();
+  state.history.t.push(now);
+  state.history.o2.push(state.o2);
+  state.history.co2.push(state.co2);
+  const cutoff = now - 60000;
+  while (state.history.t.length && state.history.t[0] < cutoff) {
+    state.history.t.shift();
+    state.history.o2.shift();
+    state.history.co2.shift();
+  }
+  render();
+  drawTrend();
+}
+
+/* ---------- 渲染 ---------- */
+function render() {
+  // O2
+  const o2El = document.getElementById('o2Val');
+  const o2Bar = document.getElementById('o2Bar');
+  if (state.o2 != null) {
+    o2El.textContent = state.o2.toFixed(1);
+    o2El.className = 'num' + (state.o2 < TH.o2.min || state.o2 > TH.o2.max ? ' danger' : '');
+    o2Bar.style.width = Math.min(100, state.o2 / TH.o2.rangeMax * 100) + '%';
+    o2Bar.classList.toggle('danger', state.o2 < TH.o2.min || state.o2 > TH.o2.max);
+  } else { o2El.textContent = '--'; }
+  document.getElementById('o2Status').className = 'sensor-status ' + (state.o2ok ? 'online' : 'offline');
+  document.getElementById('o2Status').textContent = state.o2ok ? '● 在线' : '● 离线';
+
+  // CO2
+  const co2El = document.getElementById('co2Val');
+  const co2Bar = document.getElementById('co2Bar');
+  if (state.co2 != null) {
+    co2El.textContent = state.co2.toFixed(0);
+    co2El.className = 'num' + (state.co2 > TH.co2.max ? ' danger' : '');
+    co2Bar.style.width = Math.min(100, state.co2 / TH.co2.rangeMax * 100) + '%';
+    co2Bar.classList.toggle('danger', state.co2 > TH.co2.max);
+  } else { co2El.textContent = '--'; }
+  document.getElementById('co2Status').className = 'sensor-status ' + (state.co2ok ? 'online' : 'offline');
+  document.getElementById('co2Status').textContent = state.co2ok ? '● 在线' : '● 离线';
+
+  // 电池
+  const battFill = document.getElementById('battFill');
+  if (state.batt != null) {
+    document.getElementById('battPct').textContent = state.batt + '%';
+    battFill.style.width = state.batt + '%';
+    battFill.className = 'batt-fill' + (state.batt < 10 ? ' crit' : state.batt < 20 ? ' low' : '');
+  }
+  document.getElementById('battV').textContent = state.battV != null ? state.battV.toFixed(2) : '--';
+  const chgEl = document.getElementById('chgStatus');
+  chgEl.textContent = state.chg ? '● 充电中' : '● 未充电';
+  chgEl.style.color = state.chg ? 'var(--md-success)' : 'var(--md-on-surf-var)';
+  document.getElementById('chgText').textContent = state.chg ? '充电中' : '放电中';
+  document.getElementById('chgText').className = state.chg ? 'chg' : '';
+
+  // 风扇
+  const fanItem = document.getElementById('fanItem');
+  fanItem.className = 'status-item ' + (state.fan ? 'fan-on' : 'fan-off');
+  document.getElementById('fanIcon').textContent = state.fan ? '🌀' : '⏻';
+  document.getElementById('fanIcon').className = 'ico' + (state.fan ? ' fan-anim' : '');
+  document.getElementById('fanText').textContent = state.fan ? '运行中' : '已关闭';
+  document.getElementById('fanDesc').textContent = state.fan ? '涡轮风扇正在排风换气' : 'CO₂超标时自动启动排风';
+
+  // 报警
+  const almItem = document.getElementById('alarmItem');
+  const almOn = state.alm > 0;
+  almItem.className = 'status-item ' + (almOn ? 'alarm-on' : 'alarm-off');
+  document.getElementById('alarmIcon').textContent = almOn ? '⚠' : '✓';
+  document.getElementById('alarmText').textContent = almOn ? (state.alm >= 2 ? '确认报警' : '预警') : '正常';
+  document.getElementById('alarmDesc').textContent = almOn ? getAlarmDesc() : '无报警';
+
+  // 顶部状态横幅
+  const banner = document.getElementById('statusBanner');
+  const big = document.getElementById('statusBig');
+  const small = document.getElementById('statusSmall');
+  const icon = document.getElementById('statusIcon');
+  const modeBadge = document.getElementById('modeBadge');
+  if (almOn) {
+    banner.classList.add('alarm');
+    icon.textContent = '🚨';
+    big.textContent = '报警中！' + getAlarmDesc();
+    small.textContent = '请立即检查环境并采取措施';
+  } else {
+    banner.classList.remove('alarm');
+    icon.textContent = '✅';
+    big.textContent = '系统运行正常';
+    small.textContent = '所有传感器在线，参数处于安全范围';
+  }
+  const modeNames = ['间歇模式', '常读模式', '已关机'];
+  modeBadge.textContent = modeNames[state.mode] || '间歇模式';
+  modeBadge.className = 'badge ' + (state.mode === 0 ? 'ok' : state.mode === 1 ? 'warn' : 'err');
+}
+
+function getAlarmDesc() {
+  const reasons = [];
+  if (state.o2 != null && state.o2 < TH.o2.min) reasons.push('缺氧');
+  if (state.o2 != null && state.o2 > TH.o2.max) reasons.push('富氧');
+  if (state.co2 != null && state.co2 > TH.co2.max) reasons.push('CO₂超标');
+  return reasons.length ? reasons.join('、') : '参数异常';
+}
+
+/* ---------- 趋势图 ---------- */
+function drawTrend() {
+  const cv = document.getElementById('trend');
+  const ctx = cv.getContext('2d');
+  const w = cv.width = cv.offsetWidth * 2;
+  const h = cv.height = 360;
+  ctx.clearRect(0, 0, w, h);
+
+  const data = state.history[trendSeries];
+  const t = state.history.t;
+  if (data.length < 2) return;
+
+  let min, max;
+  if (trendSeries === 'o2')  { min = 18; max = 25; }
+  else { min = 0; max = Math.max(2000, Math.max(...data.filter(v=>v!=null))*1.2); }
+
+  const padL = 50, padR = 20, padT = 20, padB = 30;
+  const cw = w - padL - padR, ch = h - padT - padB;
+
+  ctx.strokeStyle = 'rgba(58,70,84,.3)';
+  ctx.lineWidth = 1;
+  ctx.font = '20px sans-serif';
+  ctx.fillStyle = 'rgba(170,180,192,.6)';
+  for (let i = 0; i <= 4; i++) {
+    const y = padT + ch * i / 4;
+    ctx.beginPath(); ctx.moveTo(padL, y); ctx.lineTo(w - padR, y); ctx.stroke();
+    const val = max - (max - min) * i / 4;
+    ctx.fillText(val.toFixed(0), 8, y + 6);
+  }
+
+  const color = trendSeries === 'o2' ? '#4fc3f7' : '#b39ddb';
+  const drawThresh = (val, label) => {
+    if (val < min || val > max) return;
+    const y = padT + ch * (1 - (val - min) / (max - min));
+    ctx.strokeStyle = 'rgba(239,83,80,.5)';
+    ctx.setLineDash([8, 6]);
+    ctx.beginPath(); ctx.moveTo(padL, y); ctx.lineTo(w - padR, y); ctx.stroke();
+    ctx.setLineDash([]);
+    ctx.fillStyle = '#ef5350';
+    ctx.font = '18px sans-serif';
+    ctx.fillText(label, w - padR - 80, y - 6);
+  };
+  if (trendSeries === 'o2') { drawThresh(TH.o2.min, '下限'); drawThresh(TH.o2.max, '上限'); }
+  if (trendSeries === 'co2') drawThresh(TH.co2.max, '阈值');
+
+  ctx.strokeStyle = color;
+  ctx.lineWidth = 3;
+  ctx.lineJoin = 'round';
+  ctx.beginPath();
+  let started = false;
+  const now = Date.now();
+  for (let i = 0; i < data.length; i++) {
+    const v = data[i];
+    if (v == null) continue;
+    const x = padL + cw * (1 - (now - t[i]) / 60000);
+    const y = padT + ch * (1 - (v - min) / (max - min));
+    if (!started) { ctx.moveTo(x, y); started = true; }
+    else ctx.lineTo(x, y);
+  }
+  ctx.stroke();
+
+  ctx.lineTo(padL + cw, padT + ch);
+  ctx.lineTo(padL, padT + ch);
+  ctx.closePath();
+  const grad = ctx.createLinearGradient(0, padT, 0, padT + ch);
+  grad.addColorStop(0, color + '44');
+  grad.addColorStop(1, color + '00');
+  ctx.fillStyle = grad;
+  ctx.fill();
+}
+
+document.querySelectorAll('.chart-tab').forEach(tab => {
+  tab.addEventListener('click', () => {
+    document.querySelectorAll('.chart-tab').forEach(t => t.classList.remove('active'));
+    tab.classList.add('active');
+    trendSeries = tab.dataset.s;
+    drawTrend();
+  });
+});
+
+window.addEventListener('resize', drawTrend);
+
+/* ---------- WiFi 直连模式（本页由设备热点提供时自动启用） ---------- */
+let wifiPollTimer = null;
+let wifiPollFails = 0;
+(function wifiAutoConnect() {
+  const host = location.hostname;
+  /* 页面由设备 HTTP 提供时自动轮询自身 /api/data（不再限定 192.168.4.1，
+   * 任何 IP/域名访问都能出数据）；file:// 本地打开时不轮询 */
+  if (!/^https?:$/.test(location.protocol)) return;
+  setConnected(true);
+  log('WiFi 直连模式：设备 ' + host + '，每秒拉取遥测数据', 'ok');
+  /* 断连看门狗：连续 3 次轮询失败(≈3s)判失联，读数清零显示"--"，
+   * 避免设备重启/掉线后页面冻结在最后一次的旧读数上 */
+  const markStale = () => {
+    if (++wifiPollFails === 3) {
+      setConnected(false);
+      state.o2 = state.co2 = null;
+      state.o2ok = state.co2ok = false;
+      render();
+      drawTrend();
+      log('与设备连接丢失，读数已停止更新', 'err');
+    }
+  };
+  wifiPollTimer = setInterval(async () => {
+    try {
+      const r = await fetch('/api/data', { cache: 'no-store' });
+      if (r.ok) {
+        if (wifiPollFails >= 3) { setConnected(true); log('与设备连接恢复', 'ok'); }
+        wifiPollFails = 0;
+        handleTelemetry(await r.json());
+      } else {
+        markStale();
+      }
+    } catch (e) { markStale(); }
+  }, 1000);
+})();
+
+/* ---------- 演示模式（模拟数据） ---------- */
+function startDemo() {
+  if (demoTimer) { clearInterval(demoTimer); demoTimer = null; }
+  log('演示模式已启动：每 1s 推送模拟遥测数据', 'ok');
+  setConnected(true);
+  let t = 0;
+  demoTimer = setInterval(() => {
+    t++;
+    handleTelemetry({
+      t: Date.now(),
+      o2:  20.9 + Math.sin(t/10)*0.8 + (Math.random()-.5)*0.2,
+      co2: 450 + Math.sin(t/8)*150 + (Math.random()-.5)*50,
+      batt: Math.max(5, 85 - t*0.05),
+      battv: 7.8 - t*0.002,
+      chg: t % 60 < 30,
+      alm: 0,
+      fan: false,
+      o2ok: true, co2ok: true,
+      mode: 0
+    });
+  }, 1000);
+}
+
+/* ---------- 启动 ---------- */
+render();
+drawTrend();
+log('就绪。点击右上角「未连接」选择串口，或启动演示模式预览。', 'tx');
+</script>
+</body>
+</html>

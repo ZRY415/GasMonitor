@@ -1,0 +1,8 @@
+(module "MOUNT-3.2" (layer F.Cu) (tedit 5F000026)
+    (at 50 31)
+    (fp_text reference "REF**" (at 0 -2.6) (layer F.SilkS) (effects (font (size 1 1) (thickness 0.15))))
+    (fp_text value "M3" (at 0 2.6) (layer F.Fab) (effects (font (size 1 1) (thickness 0.15))))
+    (fp_line (start -2.6 0) (end 2.6 0) (layer F.SilkS) (width 0.12))
+    (fp_line (start 0 -2.6) (end 0 2.6) (layer F.SilkS) (width 0.12))
+    (pad 1 np_thru_hole circle (at 0 0) (size 3.2 3.2) (drill 3.2) (layers *.Cu *.Mask))
+  )

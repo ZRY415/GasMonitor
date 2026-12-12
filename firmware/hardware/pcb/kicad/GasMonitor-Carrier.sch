@@ -1,0 +1,877 @@
+EESchema Schematic File Version 4
+LIBS:GasMonitor-Carrier
+EELAYER 30 0
+EELAYER END
+$Descr A4 11693 8268
+encoding utf-8
+Sheet 1 1
+Title "GasMonitor-Carrier"
+Date "2026-08-30"
+Rev "1.0"
+Comp "TRAE-GAS"
+Comment1 "O2/CO2/Pressure Gas Safety Monitor Carrier for BluePill STM32F103C8T6"
+Comment2 "J1/J2 = BluePill 2x 1x20P sockets (15.24mm row pitch)"
+$EndDescr
+$Comp
+L GasMonitor-Carrier:HDR_1X20 J1
+U 1 1 5F600001
+P 4200 5300
+F 0 "J1" H 4500 7350 50  0000 L CNN
+F 1 "BluePill_L" H 4500 3450 50  0000 L CNN
+F 2 "GasMonitor:HDR-1x20" H 4500 7150 50  0001 C CNN
+F 3 "" H 4500 7150 50  0001 C CNN
+	1    4200 5300
+	1    0    0    -1  
+$EndComp
+Wire Wire Line
+	4000 3400 3800 3400
+Text Label 3800 3400 0    50   ~ 0
+VBAT
+Wire Wire Line
+	4000 3500 3800 3500
+Text Label 3800 3500 0    50   ~ 0
+C13
+Wire Wire Line
+	4000 3600 3800 3600
+Text Label 3800 3600 0    50   ~ 0
+C14
+Wire Wire Line
+	4000 3700 3800 3700
+Text Label 3800 3700 0    50   ~ 0
+C15
+Wire Wire Line
+	4000 3800 3800 3800
+Text Label 3800 3800 0    50   ~ 0
+PA0_BAT
+Wire Wire Line
+	4000 3900 3800 3900
+Text Label 3800 3900 0    50   ~ 0
+PA1_DRV
+Wire Wire Line
+	4000 4000 3800 4000
+Text Label 3800 4000 0    50   ~ 0
+PA2_TX2
+Wire Wire Line
+	4000 4100 3800 4100
+Text Label 3800 4100 0    50   ~ 0
+PA3_RX2
+Wire Wire Line
+	4000 4200 3800 4200
+Text Label 3800 4200 0    50   ~ 0
+PA4
+Wire Wire Line
+	4000 4300 3800 4300
+Text Label 3800 4300 0    50   ~ 0
+PA5
+Wire Wire Line
+	4000 4400 3800 4400
+Text Label 3800 4400 0    50   ~ 0
+PB0_BUZ
+Wire Wire Line
+	4000 4500 3800 4500
+Text Label 3800 4500 0    50   ~ 0
+PB1_RLY
+Wire Wire Line
+	4000 4600 3800 4600
+Text Label 3800 4600 0    50   ~ 0
+PB10_BTN
+Wire Wire Line
+	4000 4700 3800 4700
+Text Label 3800 4700 0    50   ~ 0
+CHRG
+Wire Wire Line
+	4000 4800 3800 4800
+Text Label 3800 4800 0    50   ~ 0
+BOOT0
+Wire Wire Line
+	4000 4900 3800 4900
+Text Label 3800 4900 0    50   ~ 0
+3V3
+Wire Wire Line
+	4000 5000 3800 5000
+Text Label 3800 5000 0    50   ~ 0
+GND
+Wire Wire Line
+	4000 5100 3800 5100
+Text Label 3800 5100 0    50   ~ 0
+GND
+Wire Wire Line
+	4000 5200 3800 5200
+Text Label 3800 5200 0    50   ~ 0
+NC1
+Wire Wire Line
+	4000 5300 3800 5300
+Text Label 3800 5300 0    50   ~ 0
+GND
+$Comp
+L GasMonitor-Carrier:HDR_1X20 J2
+U 1 1 5F600002
+P 4200 2500
+F 0 "J2" H 4500 4550 50  0000 L CNN
+F 1 "BluePill_R" H 4500 650 50  0000 L CNN
+F 2 "GasMonitor:HDR-1x20" H 4500 4350 50  0001 C CNN
+F 3 "" H 4500 4350 50  0001 C CNN
+	1    4200 2500
+	1    0    0    -1  
+$EndComp
+Wire Wire Line
+	4000 600 3800 600
+Text Label 3800 600 0    50   ~ 0
+PB12
+Wire Wire Line
+	4000 700 3800 700
+Text Label 3800 700 0    50   ~ 0
+PB13
+Wire Wire Line
+	4000 800 3800 800
+Text Label 3800 800 0    50   ~ 0
+PB14
+Wire Wire Line
+	4000 900 3800 900
+Text Label 3800 900 0    50   ~ 0
+PB15
+Wire Wire Line
+	4000 1000 3800 1000
+Text Label 3800 1000 0    50   ~ 0
+PA8
+Wire Wire Line
+	4000 1100 3800 1100
+Text Label 3800 1100 0    50   ~ 0
+PA9_TX1
+Wire Wire Line
+	4000 1200 3800 1200
+Text Label 3800 1200 0    50   ~ 0
+PA10_RX1
+Wire Wire Line
+	4000 1300 3800 1300
+Text Label 3800 1300 0    50   ~ 0
+PA11
+Wire Wire Line
+	4000 1400 3800 1400
+Text Label 3800 1400 0    50   ~ 0
+PA12
+Wire Wire Line
+	4000 1500 3800 1500
+Text Label 3800 1500 0    50   ~ 0
+PA15
+Wire Wire Line
+	4000 1600 3800 1600
+Text Label 3800 1600 0    50   ~ 0
+PB3
+Wire Wire Line
+	4000 1700 3800 1700
+Text Label 3800 1700 0    50   ~ 0
+PB4
+Wire Wire Line
+	4000 1800 3800 1800
+Text Label 3800 1800 0    50   ~ 0
+PB5
+Wire Wire Line
+	4000 1900 3800 1900
+Text Label 3800 1900 0    50   ~ 0
+PB6_SCL
+Wire Wire Line
+	4000 2000 3800 2000
+Text Label 3800 2000 0    50   ~ 0
+PB7_SDA
+Wire Wire Line
+	4000 2100 3800 2100
+Text Label 3800 2100 0    50   ~ 0
+PB8
+Wire Wire Line
+	4000 2200 3800 2200
+Text Label 3800 2200 0    50   ~ 0
+PB9
+Wire Wire Line
+	4000 2300 3800 2300
+Text Label 3800 2300 0    50   ~ 0
+5V
+Wire Wire Line
+	4000 2400 3800 2400
+Text Label 3800 2400 0    50   ~ 0
+GND
+Wire Wire Line
+	4000 2500 3800 2500
+Text Label 3800 2500 0    50   ~ 0
+GND
+$Comp
+L GasMonitor-Carrier:R_0805 R1
+U 1 1 5F600003
+P 6600 3200
+F 0 "R1" H 6900 3250 50  0000 L CNN
+F 1 "1k" H 6900 3150 50  0000 L CNN
+F 2 "GasMonitor:R-0805" H 6900 3000 50  0001 C CNN
+F 3 "" H 6900 3000 50  0001 C CNN
+	1    6600 3200
+	1    0    0    -1  
+$EndComp
+Wire Wire Line
+	6400 3200 6200 3200
+Text Label 6200 3200 0    50   ~ 0
+PA1_DRV
+Wire Wire Line
+	6800 3200 7000 3200
+Text Label 7000 3200 2    50   ~ 0
+Q2_B
+$Comp
+L GasMonitor-Carrier:R_0805 R2
+U 1 1 5F600004
+P 6600 2000
+F 0 "R2" H 6900 2050 50  0000 L CNN
+F 1 "10k" H 6900 1950 50  0000 L CNN
+F 2 "GasMonitor:R-0805" H 6900 1800 50  0001 C CNN
+F 3 "" H 6900 1800 50  0001 C CNN
+	1    6600 2000
+	1    0    0    -1  
+$EndComp
+Wire Wire Line
+	6400 2000 6200 2000
+Text Label 6200 2000 0    50   ~ 0
+5V
+Wire Wire Line
+	6800 2000 7000 2000
+Text Label 7000 2000 2    50   ~ 0
+Q1_GATE
+$Comp
+L GasMonitor-Carrier:PMOS_SOT23 Q1
+U 1 1 5F600005
+P 7400 2000
+F 0 "Q1" H 7700 2050 50  0000 L CNN
+F 1 "AO3401A" H 7700 1950 50  0000 L CNN
+F 2 "GasMonitor:SOT-23" H 7700 1800 50  0001 C CNN
+F 3 "" H 7700 1800 50  0001 C CNN
+	1    7400 2000
+	1    0    0    -1  
+$EndComp
+Wire Wire Line
+	7200 2000 7000 2000
+Text Label 7000 2000 0    50   ~ 0
+Q1_GATE
+Wire Wire Line
+	7400 1800 7400 1600
+Text Label 7400 1600 1    50   ~ 0
+SENS_5V
+Wire Wire Line
+	7400 2200 7400 2400
+Text Label 7400 2400 1    50   ~ 0
+5V
+$Comp
+L GasMonitor-Carrier:NPN_SOT23 Q2
+U 1 1 5F600006
+P 7400 3200
+F 0 "Q2" H 7700 3250 50  0000 L CNN
+F 1 "S8050" H 7700 3150 50  0000 L CNN
+F 2 "GasMonitor:SOT-23" H 7700 3000 50  0001 C CNN
+F 3 "" H 7700 3000 50  0001 C CNN
+	1    7400 3200
+	1    0    0    -1  
+$EndComp
+Wire Wire Line
+	7200 3200 7000 3200
+Text Label 7000 3200 0    50   ~ 0
+Q2_B
+Wire Wire Line
+	7400 3000 7400 2800
+Text Label 7400 2800 1    50   ~ 0
+Q1_GATE
+Wire Wire Line
+	7400 3400 7400 3600
+Text Label 7400 3600 1    50   ~ 0
+GND
+$Comp
+L GasMonitor-Carrier:C_0805 C1
+U 1 1 5F600007
+P 6600 1200
+F 0 "C1" H 6900 1250 50  0000 L CNN
+F 1 "100nF" H 6900 1150 50  0000 L CNN
+F 2 "GasMonitor:C-0805" H 6900 1000 50  0001 C CNN
+F 3 "" H 6900 1000 50  0001 C CNN
+	1    6600 1200
+	1    0    0    -1  
+$EndComp
+Wire Wire Line
+	6400 1200 6200 1200
+Text Label 6200 1200 0    50   ~ 0
+3V3
+Wire Wire Line
+	6800 1200 7000 1200
+Text Label 7000 1200 2    50   ~ 0
+GND
+$Comp
+L GasMonitor-Carrier:C_0805 C2
+U 1 1 5F600008
+P 6600 4800
+F 0 "C2" H 6900 4850 50  0000 L CNN
+F 1 "100nF" H 6900 4750 50  0000 L CNN
+F 2 "GasMonitor:C-0805" H 6900 4600 50  0001 C CNN
+F 3 "" H 6900 4600 50  0001 C CNN
+	1    6600 4800
+	1    0    0    -1  
+$EndComp
+Wire Wire Line
+	6400 4800 6200 4800
+Text Label 6200 4800 0    50   ~ 0
+5V
+Wire Wire Line
+	6800 4800 7000 4800
+Text Label 7000 4800 2    50   ~ 0
+GND
+$Comp
+L GasMonitor-Carrier:C_1206 C3
+U 1 1 5F600009
+P 6600 5200
+F 0 "C3" H 6900 5250 50  0000 L CNN
+F 1 "10uF" H 6900 5150 50  0000 L CNN
+F 2 "GasMonitor:C-1206" H 6900 5000 50  0001 C CNN
+F 3 "" H 6900 5000 50  0001 C CNN
+	1    6600 5200
+	1    0    0    -1  
+$EndComp
+Wire Wire Line
+	6400 5200 6200 5200
+Text Label 6200 5200 0    50   ~ 0
+5V
+Wire Wire Line
+	6800 5200 7000 5200
+Text Label 7000 5200 2    50   ~ 0
+GND
+$Comp
+L GasMonitor-Carrier:C_0805 C4
+U 1 1 5F60000A
+P 6600 4400
+F 0 "C4" H 6900 4450 50  0000 L CNN
+F 1 "100nF" H 6900 4350 50  0000 L CNN
+F 2 "GasMonitor:C-0805" H 6900 4200 50  0001 C CNN
+F 3 "" H 6900 4200 50  0001 C CNN
+	1    6600 4400
+	1    0    0    -1  
+$EndComp
+Wire Wire Line
+	6400 4400 6200 4400
+Text Label 6200 4400 0    50   ~ 0
+SENS_5V
+Wire Wire Line
+	6800 4400 7000 4400
+Text Label 7000 4400 2    50   ~ 0
+GND
+$Comp
+L GasMonitor-Carrier:C_0805 C5
+U 1 1 5F60000B
+P 6600 4000
+F 0 "C5" H 6900 4050 50  0000 L CNN
+F 1 "100nF" H 6900 3950 50  0000 L CNN
+F 2 "GasMonitor:C-0805" H 6900 3800 50  0001 C CNN
+F 3 "" H 6900 3800 50  0001 C CNN
+	1    6600 4000
+	1    0    0    -1  
+$EndComp
+Wire Wire Line
+	6400 4000 6200 4000
+Text Label 6200 4000 0    50   ~ 0
+PA6_ADC
+Wire Wire Line
+	6800 4000 7000 4000
+Text Label 7000 4000 2    50   ~ 0
+GND
+$Comp
+L GasMonitor-Carrier:R_0805 R3
+U 1 1 5F60000C
+P 5600 4800
+F 0 "R3" H 5900 4850 50  0000 L CNN
+F 1 "100k" H 5900 4750 50  0000 L CNN
+F 2 "GasMonitor:R-0805" H 5900 4600 50  0001 C CNN
+F 3 "" H 5900 4600 50  0001 C CNN
+	1    5600 4800
+	1    0    0    -1  
+$EndComp
+Wire Wire Line
+	5400 4800 5200 4800
+Text Label 5200 4800 0    50   ~ 0
+BATT+
+Wire Wire Line
+	5800 4800 6000 4800
+Text Label 6000 4800 2    50   ~ 0
+PA0_BAT
+$Comp
+L GasMonitor-Carrier:R_0805 R4
+U 1 1 5F60000D
+P 5600 5400
+F 0 "R4" H 5900 5450 50  0000 L CNN
+F 1 "100k" H 5900 5350 50  0000 L CNN
+F 2 "GasMonitor:R-0805" H 5900 5200 50  0001 C CNN
+F 3 "" H 5900 5200 50  0001 C CNN
+	1    5600 5400
+	1    0    0    -1  
+$EndComp
+Wire Wire Line
+	5400 5400 5200 5400
+Text Label 5200 5400 0    50   ~ 0
+PA0_BAT
+Wire Wire Line
+	5800 5400 6000 5400
+Text Label 6000 5400 2    50   ~ 0
+GND
+$Comp
+L GasMonitor-Carrier:R_0805 R5
+U 1 1 5F60000E
+P 5600 3600
+F 0 "R5" H 5900 3650 50  0000 L CNN
+F 1 "1k" H 5900 3550 50  0000 L CNN
+F 2 "GasMonitor:R-0805" H 5900 3400 50  0001 C CNN
+F 3 "" H 5900 3400 50  0001 C CNN
+	1    5600 3600
+	1    0    0    -1  
+$EndComp
+Wire Wire Line
+	5400 3600 5200 3600
+Text Label 5200 3600 0    50   ~ 0
+O2_TX
+Wire Wire Line
+	5800 3600 6000 3600
+Text Label 6000 3600 2    50   ~ 0
+PA10_RX1
+$Comp
+L GasMonitor-Carrier:R_0805 R6
+U 1 1 5F60000F
+P 5600 4200
+F 0 "R6" H 5900 4250 50  0000 L CNN
+F 1 "2k" H 5900 4150 50  0000 L CNN
+F 2 "GasMonitor:R-0805" H 5900 4000 50  0001 C CNN
+F 3 "" H 5900 4000 50  0001 C CNN
+	1    5600 4200
+	1    0    0    -1  
+$EndComp
+Wire Wire Line
+	5400 4200 5200 4200
+Text Label 5200 4200 0    50   ~ 0
+PA10_RX1
+Wire Wire Line
+	5800 4200 6000 4200
+Text Label 6000 4200 2    50   ~ 0
+GND
+$Comp
+L GasMonitor-Carrier:R_0805 R7
+U 1 1 5F600010
+P 5600 6200
+F 0 "R7" H 5900 6250 50  0000 L CNN
+F 1 "4.7k" H 5900 6150 50  0000 L CNN
+F 2 "GasMonitor:R-0805" H 5900 6000 50  0001 C CNN
+F 3 "" H 5900 6000 50  0001 C CNN
+	1    5600 6200
+	1    0    0    -1  
+$EndComp
+Wire Wire Line
+	5400 6200 5200 6200
+Text Label 5200 6200 0    50   ~ 0
+3V3
+Wire Wire Line
+	5800 6200 6000 6200
+Text Label 6000 6200 2    50   ~ 0
+PB6_SCL
+$Comp
+L GasMonitor-Carrier:R_0805 R8
+U 1 1 5F600011
+P 5600 6800
+F 0 "R8" H 5900 6850 50  0000 L CNN
+F 1 "4.7k" H 5900 6750 50  0000 L CNN
+F 2 "GasMonitor:R-0805" H 5900 6600 50  0001 C CNN
+F 3 "" H 5900 6600 50  0001 C CNN
+	1    5600 6800
+	1    0    0    -1  
+$EndComp
+Wire Wire Line
+	5400 6800 5200 6800
+Text Label 5200 6800 0    50   ~ 0
+3V3
+Wire Wire Line
+	5800 6800 6000 6800
+Text Label 6000 6800 2    50   ~ 0
+PB7_SDA
+$Comp
+L GasMonitor-Carrier:R_0805 R10
+U 1 1 5F600012
+P 5600 1200
+F 0 "R10" H 5900 1250 50  0000 L CNN
+F 1 "1k" H 5900 1150 50  0000 L CNN
+F 2 "GasMonitor:R-0805" H 5900 1000 50  0001 C CNN
+F 3 "" H 5900 1000 50  0001 C CNN
+	1    5600 1200
+	1    0    0    -1  
+$EndComp
+Wire Wire Line
+	5400 1200 5200 1200
+Text Label 5200 1200 0    50   ~ 0
+CO2_TX
+Wire Wire Line
+	5800 1200 6000 1200
+Text Label 6000 1200 2    50   ~ 0
+PA3_RX2
+$Comp
+L GasMonitor-Carrier:R_0805 R11
+U 1 1 5F600013
+P 5600 1800
+F 0 "R11" H 5900 1850 50  0000 L CNN
+F 1 "2k" H 5900 1750 50  0000 L CNN
+F 2 "GasMonitor:R-0805" H 5900 1600 50  0001 C CNN
+F 3 "" H 5900 1600 50  0001 C CNN
+	1    5600 1800
+	1    0    0    -1  
+$EndComp
+Wire Wire Line
+	5400 1800 5200 1800
+Text Label 5200 1800 0    50   ~ 0
+PA3_RX2
+Wire Wire Line
+	5800 1800 6000 1800
+Text Label 6000 1800 2    50   ~ 0
+GND
+$Comp
+L GasMonitor-Carrier:R_0805 R12
+U 1 1 5F600014
+P 5600 2400
+F 0 "R12" H 5900 2450 50  0000 L CNN
+F 1 "150k" H 5900 2350 50  0000 L CNN
+F 2 "GasMonitor:R-0805" H 5900 2200 50  0001 C CNN
+F 3 "" H 5900 2200 50  0001 C CNN
+	1    5600 2400
+	1    0    0    -1  
+$EndComp
+Wire Wire Line
+	5400 2400 5200 2400
+Text Label 5200 2400 0    50   ~ 0
+P_VOUT
+Wire Wire Line
+	5800 2400 6000 2400
+Text Label 6000 2400 2    50   ~ 0
+PA6_ADC
+$Comp
+L GasMonitor-Carrier:R_0805 R13
+U 1 1 5F600015
+P 5600 3000
+F 0 "R13" H 5900 3050 50  0000 L CNN
+F 1 "100k" H 5900 2950 50  0000 L CNN
+F 2 "GasMonitor:R-0805" H 5900 2800 50  0001 C CNN
+F 3 "" H 5900 2800 50  0001 C CNN
+	1    5600 3000
+	1    0    0    -1  
+$EndComp
+Wire Wire Line
+	5400 3000 5200 3000
+Text Label 5200 3000 0    50   ~ 0
+PA6_ADC
+Wire Wire Line
+	5800 3000 6000 3000
+Text Label 6000 3000 2    50   ~ 0
+GND
+$Comp
+L GasMonitor-Carrier:R_0805 R14
+U 1 1 5F600016
+P 5800 6400
+F 0 "R14" H 6100 6450 50  0000 L CNN
+F 1 "1k" H 6100 6350 50  0000 L CNN
+F 2 "GasMonitor:R-0805" H 6100 6200 50  0001 C CNN
+F 3 "" H 6100 6200 50  0001 C CNN
+	1    5800 6400
+	1    0    0    -1  
+$EndComp
+Wire Wire Line
+	5600 6400 5400 6400
+Text Label 5400 6400 0    50   ~ 0
+PB1_RLY
+Wire Wire Line
+	6000 6400 6200 6400
+Text Label 6200 6400 2    50   ~ 0
+Q3_B
+$Comp
+L GasMonitor-Carrier:NPN_SOT23 Q3
+U 1 1 5F600017
+P 6800 6400
+F 0 "Q3" H 7100 6450 50  0000 L CNN
+F 1 "S8050" H 7100 6350 50  0000 L CNN
+F 2 "GasMonitor:SOT-23" H 7100 6200 50  0001 C CNN
+F 3 "" H 7100 6200 50  0001 C CNN
+	1    6800 6400
+	1    0    0    -1  
+$EndComp
+Wire Wire Line
+	6600 6400 6400 6400
+Text Label 6400 6400 0    50   ~ 0
+Q3_B
+Wire Wire Line
+	6800 6200 6800 6000
+Text Label 6800 6000 1    50   ~ 0
+RELAY_K
+Wire Wire Line
+	6800 6600 6800 6800
+Text Label 6800 6800 1    50   ~ 0
+GND
+$Comp
+L GasMonitor-Carrier:D_SOD123 D1
+U 1 1 5F600018
+P 7800 6400
+F 0 "D1" H 8100 6450 50  0000 L CNN
+F 1 "1N4148W" H 8100 6350 50  0000 L CNN
+F 2 "GasMonitor:SOD-123" H 8100 6200 50  0001 C CNN
+F 3 "" H 8100 6200 50  0001 C CNN
+	1    7800 6400
+	1    0    0    -1  
+$EndComp
+Wire Wire Line
+	7600 6400 7400 6400
+Text Label 7400 6400 0    50   ~ 0
+5V
+Wire Wire Line
+	8000 6400 8200 6400
+Text Label 8200 6400 2    50   ~ 0
+RELAY_K
+$Comp
+L GasMonitor-Carrier:RELAY_SPDT U2
+U 1 1 5F600019
+P 9000 6500
+F 0 "U2" H 8700 6350 50  0000 R CNN
+F 1 "SRD-05VDC-SL-C" H 9500 6350 50  0000 L CNN
+F 2 "GasMonitor:RELAY-SRD" H 9300 6300 50  0001 C CNN
+F 3 "" H 9300 6300 50  0001 C CNN
+	1    9000 6500
+	1    0    0    -1  
+$EndComp
+Wire Wire Line
+	8800 6400 8600 6400
+Text Label 8600 6400 0    50   ~ 0
+5V
+Wire Wire Line
+	8800 6600 8600 6600
+Text Label 8600 6600 0    50   ~ 0
+RELAY_K
+Wire Wire Line
+	9200 6400 9400 6400
+Text Label 9400 6400 2    50   ~ 0
+LOAD_COM
+Wire Wire Line
+	9200 6500 9400 6500
+Text Label 9400 6500 2    50   ~ 0
+LOAD_NC
+Wire Wire Line
+	9200 6600 9400 6600
+Text Label 9400 6600 2    50   ~ 0
+LOAD_NO
+$Comp
+L GasMonitor-Carrier:TERM_1X03 J12
+U 1 1 5F60001A
+P 10600 6500
+F 0 "J12" H 10900 6650 50  0000 L CNN
+F 1 "LOAD_OUT" H 10900 6350 50  0000 L CNN
+F 2 "GasMonitor:TERM-5.08-3P" H 10900 6150 50  0001 C CNN
+F 3 "" H 10900 6150 50  0001 C CNN
+	1    10600 6500
+	1    0    0    -1  
+$EndComp
+Wire Wire Line
+	10400 6300 10200 6300
+Text Label 10200 6300 0    50   ~ 0
+LOAD_NO
+Wire Wire Line
+	10400 6400 10200 6400
+Text Label 10200 6400 0    50   ~ 0
+LOAD_COM
+Wire Wire Line
+	10400 6500 10200 6500
+Text Label 10200 6500 0    50   ~ 0
+LOAD_NC
+$Comp
+L GasMonitor-Carrier:R_0805 R9
+U 1 1 5F600022
+P 6600 5600
+F 0 "R9" H 6900 5650 50  0000 L CNN
+F 1 "10k" H 6900 5550 50  0000 L CNN
+F 2 "GasMonitor:R-0805" H 6900 5400 50  0001 C CNN
+F 3 "" H 6900 5400 50  0001 C CNN
+	1    6600 5600
+	1    0    0    -1  
+$EndComp
+Wire Wire Line
+	6400 5600 6200 5600
+Text Label 6200 5600 0    50   ~ 0
+CHRG
+Wire Wire Line
+	6800 5600 7000 5600
+Text Label 7000 5600 2    50   ~ 0
+3V3
+$Comp
+L GasMonitor-Carrier:HDR_1X04 J3
+U 1 1 5F60001B
+P 9600 1200
+F 0 "J3" H 9900 1350 50  0000 L CNN
+F 1 "OLED_0.96" H 9900 1050 50  0000 L CNN
+F 2 "GasMonitor:HDR-1x04" H 9900 950 50  0001 C CNN
+F 3 "" H 9900 950 50  0001 C CNN
+	1    9600 1200
+	1    0    0    -1  
+$EndComp
+Wire Wire Line
+	9400 900 9200 900
+Text Label 9200 900 0    50   ~ 0
+GND
+Wire Wire Line
+	9400 1000 9200 1000
+Text Label 9200 1000 0    50   ~ 0
+3V3
+Wire Wire Line
+	9400 1100 9200 1100
+Text Label 9200 1100 0    50   ~ 0
+PB6_SCL
+Wire Wire Line
+	9400 1200 9200 1200
+Text Label 9200 1200 0    50   ~ 0
+PB7_SDA
+$Comp
+L GasMonitor-Carrier:HDR_1X03 J6
+U 1 1 5F60001C
+P 9600 2300
+F 0 "J6" H 9900 2450 50  0000 L CNN
+F 1 "BUZZER" H 9900 2150 50  0000 L CNN
+F 2 "GasMonitor:HDR-1x03" H 9900 2050 50  0001 C CNN
+F 3 "" H 9900 2050 50  0001 C CNN
+	1    9600 2300
+	1    0    0    -1  
+$EndComp
+Wire Wire Line
+	9400 2100 9200 2100
+Text Label 9200 2100 0    50   ~ 0
+GND
+Wire Wire Line
+	9400 2200 9200 2200
+Text Label 9200 2200 0    50   ~ 0
+PB0_BUZ
+Wire Wire Line
+	9400 2300 9200 2300
+Text Label 9200 2300 0    50   ~ 0
+5V
+$Comp
+L GasMonitor-Carrier:HDR_1X02 J8
+U 1 1 5F60001D
+P 9600 3100
+F 0 "J8" H 9900 3250 50  0000 L CNN
+F 1 "KEY" H 9900 2950 50  0000 L CNN
+F 2 "GasMonitor:HDR-1x02" H 9900 2850 50  0001 C CNN
+F 3 "" H 9900 2850 50  0001 C CNN
+	1    9600 3100
+	1    0    0    -1  
+$EndComp
+Wire Wire Line
+	9400 3000 9200 3000
+Text Label 9200 3000 0    50   ~ 0
+PB10_BTN
+Wire Wire Line
+	9400 3100 9200 3100
+Text Label 9200 3100 0    50   ~ 0
+GND
+$Comp
+L GasMonitor-Carrier:HDR_1X03 J10
+U 1 1 5F60001E
+P 9600 3900
+F 0 "J10" H 9900 4050 50  0000 L CNN
+F 1 "MPX5700AP" H 9900 3750 50  0000 L CNN
+F 2 "GasMonitor:HDR-1x03" H 9900 3650 50  0001 C CNN
+F 3 "" H 9900 3650 50  0001 C CNN
+	1    9600 3900
+	1    0    0    -1  
+$EndComp
+Wire Wire Line
+	9400 3700 9200 3700
+Text Label 9200 3700 0    50   ~ 0
+SENS_5V
+Wire Wire Line
+	9400 3800 9200 3800
+Text Label 9200 3800 0    50   ~ 0
+P_VOUT
+Wire Wire Line
+	9400 3900 9200 3900
+Text Label 9200 3900 0    50   ~ 0
+GND
+$Comp
+L GasMonitor-Carrier:HDR_1X05 J11
+U 1 1 5F60001F
+P 9600 5000
+F 0 "J11" H 9900 5150 50  0000 L CNN
+F 1 "TP4056" H 9900 4850 50  0000 L CNN
+F 2 "GasMonitor:HDR-1x05" H 9900 4750 50  0001 C CNN
+F 3 "" H 9900 4750 50  0001 C CNN
+	1    9600 5000
+	1    0    0    -1  
+$EndComp
+Wire Wire Line
+	9400 4600 9200 4600
+Text Label 9200 4600 0    50   ~ 0
+BATT+
+Wire Wire Line
+	9400 4700 9200 4700
+Text Label 9200 4700 0    50   ~ 0
+GND
+Wire Wire Line
+	9400 4800 9200 4800
+Text Label 9200 4800 0    50   ~ 0
+5V
+Wire Wire Line
+	9400 4900 9200 4900
+Text Label 9200 4900 0    50   ~ 0
+GND
+Wire Wire Line
+	9400 5000 9200 5000
+Text Label 9200 5000 0    50   ~ 0
+CHRG
+$Comp
+L GasMonitor-Carrier:HDR_1X04 J4
+U 1 1 5F600020
+P 9600 6100
+F 0 "J4" H 9900 6250 50  0000 L CNN
+F 1 "O2_SENSOR" H 9900 5950 50  0000 L CNN
+F 2 "GasMonitor:HDR-1x04" H 9900 5850 50  0001 C CNN
+F 3 "" H 9900 5850 50  0001 C CNN
+	1    9600 6100
+	1    0    0    -1  
+$EndComp
+Wire Wire Line
+	9400 5800 9200 5800
+Text Label 9200 5800 0    50   ~ 0
+SENS_5V
+Wire Wire Line
+	9400 5900 9200 5900
+Text Label 9200 5900 0    50   ~ 0
+GND
+Wire Wire Line
+	9400 6000 9200 6000
+Text Label 9200 6000 0    50   ~ 0
+O2_TX
+Wire Wire Line
+	9400 6100 9200 6100
+Text Label 9200 6100 0    50   ~ 0
+PA9_TX1
+$Comp
+L GasMonitor-Carrier:HDR_1X04 J5
+U 1 1 5F600021
+P 9600 7100
+F 0 "J5" H 9900 7250 50  0000 L CNN
+F 1 "CO2_SENSOR" H 9900 6950 50  0000 L CNN
+F 2 "GasMonitor:HDR-1x04" H 9900 6850 50  0001 C CNN
+F 3 "" H 9900 6850 50  0001 C CNN
+	1    9600 7100
+	1    0    0    -1  
+$EndComp
+Wire Wire Line
+	9400 6800 9200 6800
+Text Label 9200 6800 0    50   ~ 0
+SENS_5V
+Wire Wire Line
+	9400 6900 9200 6900
+Text Label 9200 6900 0    50   ~ 0
+GND
+Wire Wire Line
+	9400 7000 9200 7000
+Text Label 9200 7000 0    50   ~ 0
+CO2_TX
+Wire Wire Line
+	9400 7100 9200 7100
+Text Label 9200 7100 0    50   ~ 0
+PA2_TX2
+$EndSCHEMATC

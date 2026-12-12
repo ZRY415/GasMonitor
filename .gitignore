@@ -1,0 +1,49 @@
+﻿# PlatformIO
+.pio/
+.pioinstall
+.pioenvs/
+
+# Build artifacts
+*.o
+*.bin
+*.elf
+*.map
+*.a
+*.hex
+
+# IDE
+.vscode/
+.idea/
+*.code-workspace
+
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Office temp
+~$*
+*.tmp
+
+# Python cache
+__pycache__/
+*.pyc
+*.pyo
+
+# Archives
+*.zip
+*.tar.gz
+
+# Logs & debug
+_*.log
+_*.txt
+_*.bin
+_*.spec*
+_*.capture*
+*.log
+
+# Backups
+*_backup.*
+*.bak
+*.blend1
+*.blend2
